@@ -54,6 +54,13 @@ describe('toUnits', () => {
 
         expect(toUnits(d)).toEqual([1, 2, 3]);
       });
+      it('handles multiple subdivisions at a custom scale', () => {
+        const GBP = { code: 'GBP', base: [20, 12], exponent: 1 };
+        // 267 at scale 1 (1 pound, 2 shillings, 3 pence), scaled by 240.
+        const d = dinero({ amount: 64080, currency: GBP, scale: 2 });
+
+        expect(toUnits(d)).toEqual([1, 2, 720]);
+      });
       it('handles intermediary zero values', () => {
         const GBP = { code: 'GBP', base: [20, 12], exponent: 1 };
         const d = dinero({ amount: 2, currency: GBP });
@@ -119,6 +126,12 @@ describe('toUnits', () => {
         const d = dinero({ amount: 267n, currency: GBP });
 
         expect(toUnits(d)).toEqual([1n, 2n, 3n]);
+      });
+      it('handles multiple subdivisions at a custom scale', () => {
+        const GBP = { code: 'GBP', base: [20n, 12n], exponent: 1n };
+        const d = dinero({ amount: 64080n, currency: GBP, scale: 2n });
+
+        expect(toUnits(d)).toEqual([1n, 2n, 720n]);
       });
       it('handles intermediary zero values', () => {
         const GBP = { code: 'GBP', base: [20n, 12n], exponent: 1n };
@@ -193,6 +206,20 @@ describe('toUnits', () => {
         const d = dinero({ amount: new Big(267), currency: GBP });
 
         expect(toUnits(d)).toEqual([new Big(1), new Big(2), new Big(3)]);
+      });
+      it('handles multiple subdivisions at a custom scale', () => {
+        const GBP = {
+          code: 'GBP',
+          base: [new Big(20), new Big(12)],
+          exponent: new Big(1),
+        };
+        const d = dinero({
+          amount: new Big(64080),
+          currency: GBP,
+          scale: new Big(2),
+        });
+
+        expect(toUnits(d)).toEqual([new Big(1), new Big(2), new Big(720)]);
       });
       it('handles intermediary zero values', () => {
         const GBP = {
